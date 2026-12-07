@@ -1,0 +1,15 @@
+CREATE TABLE rooms (
+  room_id INT PRIMARY KEY,
+  room_name VARCHAR(100) NOT NULL,
+  capacity INT NOT NULL
+);
+
+CREATE TABLE bookings (
+  booking_id INT PRIMARY KEY,
+  room_id INT NOT NULL,
+  booked_by VARCHAR(100) NOT NULL,
+  booking_date DATE NOT NULL,
+  start_time TIME NOT NULL,
+  end_time TIME NOT NULL,
+  FOREIGN KEY (room_id) REFERENCES rooms(room_id)
+);
